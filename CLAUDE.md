@@ -8,7 +8,7 @@ Guidance for AI assistants working on this codebase. User-facing docs begin in [
 
 This repository is an experiment for generative AI coding tools. It may contain bugs or incomplete features. Keep changes under version control and test them.
 
-**Stack**: Go 1.25+ (CI pins 1.26.8), `hashicorp/hcl/v2`, `hashicorp/terraform-registry-address`, `zclconf/go-cty`, `yaml.v3`, and `bmatcuk/doublestar/v4`. Dependency versions live in `go.mod` — don't restate them here or in AGENTS.md; they drift.
+**Stack**: Go 1.25+ (CI pins 1.26.12), `hashicorp/hcl/v2`, `hashicorp/terraform-registry-address`, `zclconf/go-cty`, `yaml.v3`, and `bmatcuk/doublestar/v4`. Dependency versions live in `go.mod` — don't restate them here or in AGENTS.md; they drift.
 
 ## Layout
 
@@ -209,7 +209,7 @@ Copy files from `examples/` to a temporary directory before manual write-mode te
 
 CI/Build and Lint run for every push and pull request targeting `main`, so their required status checks are always reported.
 
-- **Test** — matrix of Go 1.25.14 (the go.mod floor) and 1.26.8, `-race` + coverage. The version-independent steps (branch automation, GitHub Actions POC checks, Codecov upload) run once, on the 1.26.8 leg flagged `primary` in the matrix.
+- **Test** — matrix of Go 1.25.14 (the go.mod floor) and 1.26.12, `-race` + coverage. The version-independent steps (branch automation, GitHub Actions POC checks, Codecov upload) run once, on the 1.26.12 leg flagged `primary` in the matrix.
 - **Build** — needs Test; cross-compiles 6 targets (linux/darwin/windows × amd64/arm64)
 - **Lint** — golangci-lint, then `make actionlint` and `make shellcheck` with pinned shellcheck
 - **Documentation** — a separate path-filtered workflow runs `make docs-check` for Markdown, schema, maintained example, and documentation-test changes
